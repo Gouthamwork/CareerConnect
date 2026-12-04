@@ -13,25 +13,30 @@ from app.routers.applications import router as applications_router
 from app.routers.resume import router as resume_router
 from app.routers.resume_analysis import router as resume_analysis_router
 
+# Initialize database tables
 Base.metadata.create_all(bind=engine)
 
+# Create FastAPI application
 app = FastAPI(
     title="CareerConnect AI API",
     description="Backend API for jobs, internships and career development.",
     version="1.0.0"
 )
 
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://career-connect-frontend-five.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# Register API routers
 app.include_router(auth_router)
 app.include_router(candidate_router)
 app.include_router(jobs_router)
@@ -41,6 +46,8 @@ app.include_router(applications_router)
 app.include_router(resume_router)
 app.include_router(resume_analysis_router)
 
+
+# Home endpoint
 @app.get("/")
 def home():
     return {
@@ -48,10 +55,14 @@ def home():
         "status": "running"
     }
 
+
+# Health check endpoint
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
 
+
+# Database status endpoint
 @app.get("/database-status")
 def database_status():
     return {
