@@ -1,88 +1,70 @@
 
 import re
-import fitz
+from pypdf import PdfReader
 
 
 TECHNICAL_SKILLS = [
-    "python", "java", "c", "c++", "javascript",
-    "react", "html", "css", "sql", "mysql",
-    "postgresql", "mongodb", "fastapi", "django",
-    "flask", "machine learning", "deep learning",
-    "artificial intelligence", "data analysis",
-    "pandas", "numpy", "scikit-learn",
-    "tensorflow", "pytorch", "git", "github",
-    "aws", "azure", "docker", "power bi",
-    "excel", "node.js"
+    "python", "java", "javascript", "c", "c++",
+    "html", "css", "react", "node.js",
+    "fastapi", "django", "flask",
+    "sql", "mysql", "postgresql", "mongodb",
+    "machine learning", "deep learning",
+    "tensorflow", "pytorch", "scikit-learn",
+    "git", "github", "docker", "aws",
+    "data structures", "algorithms"
 ]
 
 SOFT_SKILLS = [
-    "communication", "teamwork", "leadership",
-    "problem solving", "critical thinking",
-    "time management", "adaptability",
-    "creativity", "collaboration"
+    "communication", "leadership", "teamwork",
+    "problem solving", "time management",
+    "adaptability", "creativity",
+    "critical thinking", "collaboration"
 ]
 
 
-def extract_text_from_pdf(file_path):
-    text = ""
-
-    with fitz.open(file_path) as document:
-        for page in document:
-            text += page.get_text()
-
-    return text
-
-
 def analyze_resume(file_path):
-    text = extract_text_from_pdf(file_path)
-    normalized_text = text.lower()
+    reader = PdfReader(file_path)
 
-    technical_found = [
+    extracted_text = ""
+
+    for page in reader.pages:
+        extracted_text += page.extract_text() or ""
+
+    text_lower = extracted_text.lower()
+
+    words = re.findall(r"\b\w+\b", extracted_text)
+
+    technical_skills_found = [
         skill for skill in TECHNICAL_SKILLS
-        if re.search(
-            r"(?<![a-z0-9+#.])" + re.escape(skill) + r"(?![a-z0-9+#.])",
-            normalized_text
-        )
+        if skill in text_lower
     ]
 
-    soft_found = [
+    soft_skills_found = [
         skill for skill in SOFT_SKILLS
-        if skill in normalized_text
+        if skill in text_lower
     ]
-
-    word_count = len(text.split())
 
     suggestions = []
 
-    if word_count < 100:
+    if len(technical_skills_found) < 5:
         suggestions.append(
-            "Your resume contains little text. Add more relevant details."
+            "Consider adding more relevant technical skills."
         )
 
-    if not technical_found:
+    if not soft_skills_found:
         suggestions.append(
-            "Add relevant technical skills if you have them."
+            "Consider highlighting your communication and teamwork skills."
         )
 
-    if not soft_found:
+    if len(words) < 100:
         suggestions.append(
-            "Consider including examples of your teamwork and communication."
-        )
-
-    if "project" not in normalized_text:
-        suggestions.append(
-            "Include academic or personal projects."
-        )
-
-    if "education" not in normalized_text:
-        suggestions.append(
-            "Add a clearly labelled Education section."
+            "Your resume appears short. Consider adding more details."
         )
 
     return {
-        "word_count": word_count,
-        "technical_skills_found": technical_found,
-        "soft_skills_found": soft_found,
+        "word_count": len(words),
+        "technical_skills_found": technical_skills_found,
+        "soft_skills_found": soft_skills_found,
         "suggestions": suggestions,
-        "extracted_text": text
+        "extracted_text": extracted_text
     }
