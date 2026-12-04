@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+venv/
+.venv/
+.env
+.env.*
+!.env.example
+
+# Backend data and uploads
+backend/careerconnect.db
+backend/*.sqlite3
+backend/uploads/
+backend/.pytest_cache/
+backend/.coverage
+
+# Node and frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.backup
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+
+# Local password reset test script
+backend/reset_password.py
+
+# Local API testing scripts
+backend/check_auth.py
+backend/check_candidate.py
+
+# Accidental nested frontend folder
+frontend/frontend/

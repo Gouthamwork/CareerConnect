@@ -1,0 +1,215 @@
+/* =====================================
+   CAREERCONNECT AI - AUTHENTICATION UI
+===================================== */
+
+.auth-page {
+  min-height: 100vh;
+  padding: 35px 20px;
+  background: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-logo {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--color-espresso);
+}
+
+.auth-logo span {
+  color: var(--color-brown);
+}
+
+.auth-brand p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 38px;
+  background: var(--color-white);
+  border: 1px solid var(--color-light-border);
+  border-radius: 14px;
+  box-shadow: 0 15px 45px rgba(53, 40, 32, 0.08);
+}
+
+.auth-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-heading .eyebrow {
+  color: var(--color-brown);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.auth-heading h1 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.auth-heading p {
+  font-size: 14px;
+}
+
+.auth-card form > label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-espresso);
+}
+
+.role-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.role-selector button {
+  padding: 12px;
+  border: 1px solid var(--color-light-border);
+  border-radius: 7px;
+  background: white;
+  color: var(--color-charcoal);
+  font-weight: 600;
+}
+
+.role-selector button.role-active {
+  background: var(--color-brown);
+  color: white;
+  border-color: var(--color-brown);
+}
+
+.auth-card input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--color-light-border);
+  border-radius: 7px;
+  outline: none;
+  background: white;
+}
+
+.auth-card input:focus {
+  border-color: var(--color-brown);
+  box-shadow: 0 0 0 3px rgba(121, 86, 61, 0.10);
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-light-border);
+  border-radius: 7px;
+}
+
+.password-field:focus-within {
+  border-color: var(--color-brown);
+}
+
+.password-field input {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.password-field button {
+  border: none;
+  background: transparent;
+  color: var(--color-brown);
+  padding: 10px;
+  font-weight: 700;
+}
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  font-size: 13px;
+}
+
+.remember-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.auth-options a,
+.auth-switch a {
+  color: var(--color-brown);
+  font-weight: 700;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 7px;
+  background: var(--color-brown);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.auth-submit:hover {
+  background: var(--color-espresso);
+}
+
+.auth-switch {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-footer {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 25px 20px;
+  }
+
+  .auth-heading h1 {
+    font-size: 23px;
+  }
+
+  .auth-options {
+    flex-wrap: wrap;
+  }
+  .password-strength {
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.strength-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.strength-weak {
+  color: #c0392b;
+}
+
+.strength-medium {
+  color: #b7791f;
+}
+
+.strength-strong {
+  color: #287a48;
+}
+}
