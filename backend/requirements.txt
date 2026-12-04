@@ -1,9 +1,13 @@
-﻿fastapi
+﻿
+fastapi
 uvicorn[standard]
 sqlalchemy
 psycopg[binary]
 python-jose[cryptography]
 passlib[bcrypt]
+pwdlib[argon2]
 python-multipart
 pydantic-settings
 email-validator
+pypdf
+scikit-learn
